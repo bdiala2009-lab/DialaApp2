@@ -13,6 +13,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import diala.b.dialaapp.R;
 
@@ -28,6 +31,31 @@ public class MainActivity2 extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
+        if (savedInstanceState == null) {
+            replaceFragment(new HomeFragment());
+        }
+        // معالج الحدث عند اختيار عنصر من عناصر الشريط السفلي
+        bottomNav.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_home) {
+                replaceFragment(new HomeFragment());
+                return true;
+            } else if (itemId == R.id.nav_dashboard) {
+                replaceFragment(new DashboardFragment());
+                return true;
+            } else if (itemId == R.id.nav_settings) {
+                replaceFragment(new SettingsFragment());
+                return true;
+            }
+            return false;
+        });
+    }
+    private void replaceFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
     }
     @Override  //بناء قائمة
     public boolean onCreateOptionsMenu(Menu menu) {
