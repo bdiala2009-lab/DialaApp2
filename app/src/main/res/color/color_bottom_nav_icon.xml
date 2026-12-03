@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Active / Checked item color: Deep Plum -->
+    <item android:color="#5A2A3B" android:state_checked="true" />
+    <!-- Inactive item color: Soft Muted Rose-Grey -->
+    <item android:color="#A8949A" />
+</selector>
