@@ -5,6 +5,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 @Entity
 public class MyUser {
+    private String firestoreUid;
     @PrimaryKey(autoGenerate = true)//تحديد الصفة كمفتاح رئيسي والذي يُنتجح بشكل تلقائي
     public long keyid;
     @ColumnInfo(name = "full_Name")//اعطاء اسم جديد للعامود-الصفة في الجدول
@@ -65,6 +66,14 @@ public class MyUser {
                 ", phone='" + phone + '\'' +
                 ", passw='" + passw + '\'' +
                 '}';
+    }
+
+    public void setFirestoreUid(String firestoreUid) {
+        this.firestoreUid = firestoreUid;
+    }
+
+    public String getFirestoreUid() {
+        return firestoreUid;
     }
 }
 
