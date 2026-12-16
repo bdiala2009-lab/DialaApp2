@@ -61,55 +61,72 @@ public class SignUpActivity extends AppCompatActivity {
         //  });
     }
 
-        private void signUpUser () {
-            String fullName = etFullName.getText().toString().trim();
-            String email = etEmail.getText().toString().trim().toLowerCase();
-            String password = etPassword.getText().toString().trim();
-            String confirmPassword = etConfirmPassword.getText().toString().trim();
-            if (fullName.isEmpty()) {
-                etFullName.setError("Full name is required");
-                etFullName.requestFocus();
-                return;
-            }
-
-            if (email.isEmpty()) {
-                etEmail.setError("Email is required");
-                etEmail.requestFocus();
-                return;
-            }
-
-            if (password.isEmpty()) {
-                etPassword.setError("Password is required");
-                etPassword.requestFocus();
-                return;
-            }
-            if (password.length() < 8) {
-                etPassword.setError("Password must be at least 8 characters");
-                etPassword.requestFocus();
-                return;
-            }
-// أبسط طريقة للتأكد من وجود حروف وأرقام معاً
-            if (!password.matches(".*[a-zA-Z].*") || !password.matches(".*[0-9].*")) {
-                etPassword.setError("Password must contain letters and numbers");
-                etPassword.requestFocus();
-                return;
-            }
-            if (!password.equals(confirmPassword)) {
-                etConfirmPassword.setError("Passwords do not match");
-                etConfirmPassword.requestFocus();
-                return;
-            }
-
-
-            MyUser newUser = new MyUser();
-            newUser.setFullName(fullName);
-            newUser.setEmail(email);
-            newUser.setPassword(password);
-            userViewModel.insert(newUser);
-            Toast.makeText(this, "Account created successfully", Toast.LENGTH_SHORT).show();
-         Intent intent = new Intent(SignUpActivity.this, MainActivity2.class);
-          startActivity(intent);
-            finish();
-
+    private void signUpUser() {
+        String fullName = etFullName.getText().toString().trim();
+        String email = etEmail.getText().toString().trim().toLowerCase();
+        String password = etPassword.getText().toString().trim();
+        String confirmPassword = etConfirmPassword.getText().toString().trim();
+        if (fullName.isEmpty()) {
+            etFullName.setError("Full name is required");
+            etFullName.requestFocus();
+            return;
         }
+
+        if (email.isEmpty()) {
+            etEmail.setError("Email is required");
+            etEmail.requestFocus();
+            return;
+        }
+
+        if (password.isEmpty()) {
+            etPassword.setError("Password is required");
+            etPassword.requestFocus();
+            return;
+        }
+        if (password.length() < 8) {
+            etPassword.setError("Password must be at least 8 characters");
+            etPassword.requestFocus();
+            return;
+        }
+// أبسط طريقة للتأكد من وجود حروف وأرقام معاً
+        if (!password.matches(".*[a-zA-Z].*") || !password.matches(".*[0-9].*")) {
+            etPassword.setError("Password must contain letters and numbers");
+            etPassword.requestFocus();
+            return;
+        }
+        if (!password.equals(confirmPassword)) {
+            etConfirmPassword.setError("Passwords do not match");
+            etConfirmPassword.requestFocus();
+            return;
+        }
+
+        MyUser newUser = new MyUser();
+        newUser.setFullName(fullName);
+        newUser.setEmail(email);
+        newUser.setPassword(password);
+
+        // الخطوة 4: إرسال طلب التسجيل ومراقبة LiveData<MyUser> المباشرة
+        userViewModel.signUpUser(newUser).observe(this, user -> {
+
+            if (user != null) {
+                // الخطوة 6أ: نجاح التسجيل
+                String welcomeMsg = "Registration successful!";
+                if (user.getFullName() != null) {
+                    welcomeMsg += " Welcome " + user.getFullName();
+                }
+                Toast.makeText(SignUpActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
+                finish(); // إغلاق شاشة التسجيل بعد النجاح
+            } else {
+                // الخطوة 6ب: فشل التسجيل
+                Toast.makeText(SignUpActivity.this, "Registration failed. Please try again.", Toast.LENGTH_LONG).show();
+            }
+        });
     }
+    }
+
+
+
+
+}
+
+
