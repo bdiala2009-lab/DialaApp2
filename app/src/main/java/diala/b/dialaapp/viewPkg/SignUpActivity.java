@@ -100,7 +100,7 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
-        MyUser newUser = new MyUser();
+      MyUser newUser = new MyUser();
         newUser.setFullName(fullName);
         newUser.setEmail(email);
         newUser.setPassword(password);
@@ -127,6 +127,6 @@ public class SignUpActivity extends AppCompatActivity {
 
 
 
-}
+
 
 

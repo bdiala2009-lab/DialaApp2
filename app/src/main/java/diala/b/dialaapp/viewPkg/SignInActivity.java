@@ -80,18 +80,24 @@ public class SignInActivity extends AppCompatActivity {
             etPassword.requestFocus();
             return;
         }
-        MyUser user = userViewModel.checkEmailPassw(email, password);
-        if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(SignInActivity.this, MainActivity2.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-        }
+        userViewModel.login(email, password).observe(this, user -> {
+            if (user != null) {
+                // الخطوة 6أ: نجاح تسجيل الدخول
+                String welcomeMsg = "Sign In successful!";
+                if (user.getFullName() != null) {
+                    welcomeMsg += " Welcome back " + user.getFullName();
+                }
+                Toast.makeText(SignInActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
+
+                Intent intent = new Intent(SignInActivity.this, MainActivity2.class);
+                startActivity(intent);
+                finish(); // إغلاق شاشة الدخول بعد النجاح
+            } else {
+                // الخطوة 6ب: فشل تسجيل الدخول
+                Toast.makeText(SignInActivity.this, "Invalid email or password.", Toast.LENGTH_LONG).show();
+            }
+        });
+
     }
-
-
-
 }
 
