@@ -3,17 +3,25 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Chic Pink Color Palette -->
-    <color name="primary">#EC4899</color>
-    <color name="primary_dark">#DB2777</color>
-    <color name="primary_light">#FDF2F8</color>
-    <color name="accent">#BE185D</color>
+    <!-- Exact Florify Brand Palette from Design Reference -->
+    <color name="florify_cream">#F7EFEA</color>
+    <color name="florify_dialog_bg">#FBF5F1</color>
+    <color name="florify_dark_mauve">#6D4550</color>
+    <color name="florify_blush">#F0D5D8</color>
+    <color name="florify_dusty_rose">#D4A5AA</color>
+    <color name="florify_sage">#9EA193</color>
+    <color name="florify_divider">#C9B8BC</color>
 
-    <color name="bg_light">#FFF5F8</color>
-    <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#1F2937</color>
-    <color name="text_secondary">#6B7280</color>
-    <color name="text_muted">#9CA3AF</color>
-    <color name="divider_color">#FCE7F3</color>
-    <color name="social_btn_border">#FBCFE8</color>
+    <!-- Legacy / Material 3 Mappings -->
+    <color name="primary">#6D4550</color>
+    <color name="primary_dark">#4D2F37</color>
+    <color name="primary_light">#F0D5D8</color>
+    <color name="accent">#D4A5AA</color>
+    <color name="bg_light">#F7EFEA</color>
+    <color name="card_bg">#FBF5F1</color>
+    <color name="text_primary">#6D4550</color>
+    <color name="text_secondary">#7A4E5B</color>
+    <color name="text_muted">#9A7982</color>
+    <color name="divider_color">#C9B8BC</color>
+    <color name="social_btn_border">#6D4550</color>
 </resources>

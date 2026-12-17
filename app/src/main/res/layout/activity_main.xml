@@ -14,87 +14,106 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
-        <!-- Header & Branding Section -->
+        <!-- Top Right Corner Wave Decoration -->
+
+        <!-- Bottom Left Corner Wave Decoration -->
+
+        <!-- Official Florify Logo -->
+
+        <ImageView
+            android:id="@+id/imgFlorifyLogo"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_marginTop="32dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="Florify Official Logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/florify_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Welcome Message Row: Heart Icon to the LEFT of "Welcome to Florify" -->
         <LinearLayout
-            android:id="@+id/headerLayout"
+            android:id="@+id/welcomeRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgFlorifyLogo">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome to Florify"
+                android:textColor="@color/florify_dark_mauve"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="Heart Icon"
+                android:src="@drawable/ic_heart" />
+        </LinearLayout>
+
+        <!-- Login / Action Buttons Container -->
+        <LinearLayout
+            android:id="@+id/buttonsLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
-            android:gravity="center_horizontal"
+            android:layout_marginTop="28dp"
             android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/welcomeRow">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/get_started"
-                android:textColor="@color/text_primary"
-                android:textSize="32sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+            <!-- Primary Button: Log In (btnRegisterScreen ID preserved) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegisterScreen"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_login_button"
+                android:drawableStart="@drawable/ic_person"
+                android:drawableTint="@color/white"
                 android:gravity="center"
-                android:text="@string/get_started_subtitle"
-                android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="Log In"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:cornerRadius="32dp" />
+
+            <!-- Secondary Button: Create Account (btnAddTaskScreen ID preserved) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddTaskScreen"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_signup_button"
+                android:drawableStart="@drawable/ic_user_plus"
+                android:drawableTint="@color/florify_dark_mauve"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="Create Account"
+                android:textAllCaps="false"
+                android:textColor="@color/florify_dark_mauve"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:cornerRadius="32dp" />
+
         </LinearLayout>
 
-        <!-- Main Card Container -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardForm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="3dp"
-            app:cardMaxElevation="6dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/headerLayout">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="24dp">
-
-                <!-- Primary Action Button (Sign Up) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRegisterScreen"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:background="@drawable/bg_primary_button"
-                    android:text="@string/sign_up"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null"
-                    app:cornerRadius="16dp" />
-
-                <!-- Secondary Action Button (Sign In) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAddTaskScreen"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_secondary_button"
-                    android:text="@string/sign_in"
-                    android:textAllCaps="false"
-                    android:textColor="@color/primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null"
-                    app:cornerRadius="16dp" />
-
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        <!-- Continue as Guest Option -->
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
