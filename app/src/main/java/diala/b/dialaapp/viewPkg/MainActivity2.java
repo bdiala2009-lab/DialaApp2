@@ -20,7 +20,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import diala.b.dialaapp.R;
 
 public class MainActivity2 extends AppCompatActivity {
-
+    private static final String TAG = "LifecycleLab";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

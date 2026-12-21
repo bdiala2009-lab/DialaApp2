@@ -6,12 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_light"
+    android:backgroundTint="#FAEDE5"
     android:fillViewport="true"
     tools:context=".viewPkg.MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:backgroundTint="#FAE2E2"
         android:padding="24dp">
 
         <!-- Top Right Corner Wave Decoration -->
@@ -20,12 +22,14 @@
 
         <!-- Official Florify Logo -->
 
+        <!-- Welcome Message Row: Heart Icon to the LEFT of "Welcome to Florify" -->
         <ImageView
             android:id="@+id/imgFlorifyLogo"
-            android:layout_width="220dp"
-            android:layout_height="220dp"
-            android:layout_marginTop="32dp"
+            android:layout_width="225dp"
+            android:layout_height="227dp"
+            android:layout_marginTop="28dp"
             android:adjustViewBounds="true"
+            android:background="#191A1C"
             android:contentDescription="Florify Official Logo"
             android:scaleType="fitCenter"
             android:src="@drawable/florify_logo"
@@ -33,7 +37,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Welcome Message Row: Heart Icon to the LEFT of "Welcome to Florify" -->
         <LinearLayout
             android:id="@+id/welcomeRow"
             android:layout_width="wrap_content"
@@ -63,6 +66,7 @@
 
         <!-- Login / Action Buttons Container -->
         <LinearLayout
+
             android:id="@+id/buttonsLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -73,10 +77,15 @@
             app:layout_constraintTop_toBottomOf="@id/welcomeRow">
 
             <!-- Primary Button: Log In (btnRegisterScreen ID preserved) -->
+
+            <!-- Secondary Button: Create Account (btnAddTaskScreen ID preserved) -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegisterScreen"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_width="363dp"
+                android:layout_height="61dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_margin="16dp"
                 android:background="@drawable/bg_login_button"
                 android:drawableStart="@drawable/ic_person"
                 android:drawableTint="@color/white"
@@ -91,12 +100,11 @@
                 app:backgroundTint="@null"
                 app:cornerRadius="32dp" />
 
-            <!-- Secondary Button: Create Account (btnAddTaskScreen ID preserved) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddTaskScreen"
-                android:layout_width="match_parent"
+                android:layout_width="352dp"
                 android:layout_height="56dp"
-                android:layout_marginTop="16dp"
+                android:layout_gravity="center"
                 android:background="@drawable/bg_signup_button"
                 android:drawableStart="@drawable/ic_user_plus"
                 android:drawableTint="@color/florify_dark_mauve"
