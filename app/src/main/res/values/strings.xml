@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">DialaApp2</string>
+    <string name="welcome_to_florify">Welcome to Florify</string>
+    <string name="choose_how_to_proceed">Choose how to proceed</string>
+    <string name="desc_botanical_illustration">Botanical Illustration</string>
 
     <!-- Splash Screen -->
     <string name="welcome_title">Welcome ✨</string>

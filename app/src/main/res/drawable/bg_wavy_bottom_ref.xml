@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="180dp"
+    android:viewportWidth="200"
+    android:viewportHeight="180">
+
+    <!-- Dusty Rose Outer Organic Wave -->
+    <path
+        android:fillColor="#D4B2B8"
+        android:pathData="M0,180 L180,180 C120,130 60,110 0,60 Z" />
+
+    <!-- Dark Plum Inner Organic Wave -->
+    <path
+        android:fillColor="#53343C"
+        android:pathData="M0,180 L140,180 C90,140 40,125 0,100 Z" />
+
+    <!-- Botanical Leaf Branch Overlay -->
+    <path
+        android:pathData="M70,180 Q90,130 110,90"
+        android:strokeColor="#8C9A86"
+        android:strokeWidth="1.8" />
+
+    <path
+        android:fillColor="#8C9A86"
+        android:pathData="M95,120 C85,110 80,95 95,90 C105,100 105,115 95,120 Z" />
+
+    <path
+        android:fillColor="#8C9A86"
+        android:pathData="M110,90 C100,80 95,65 110,60 C120,70 120,85 110,90 Z" />
+
+    <path
+        android:fillColor="#8C9A86"
+        android:pathData="M80,145 C70,135 65,120 80,115 C90,125 90,140 80,145 Z" />
+
+</vector>

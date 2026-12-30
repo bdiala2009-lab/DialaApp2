@@ -26,10 +26,9 @@
         <ImageView
             android:id="@+id/imgFlorifyLogo"
             android:layout_width="225dp"
-            android:layout_height="227dp"
+            android:layout_height="225dp"
             android:layout_marginTop="28dp"
             android:adjustViewBounds="true"
-            android:background="#191A1C"
             android:contentDescription="Florify Official Logo"
             android:scaleType="fitCenter"
             android:src="@drawable/florify_logo"
@@ -53,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:text="Welcome to Florify"
                 android:textColor="@color/florify_dark_mauve"
-                android:textSize="18sp"
+                android:textSize="18dp"
                 android:textStyle="bold" />
 
             <ImageView

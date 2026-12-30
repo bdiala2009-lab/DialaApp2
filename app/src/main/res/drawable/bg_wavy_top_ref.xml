@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="150dp"
+    android:viewportWidth="180"
+    android:viewportHeight="150">
+
+    <!-- Dusty Rose Soft Organic Wave Layer -->
+    <path
+        android:fillColor="#D4B2B8"
+        android:pathData="M0,0 L180,0 L180,120 C120,150 60,60 0,90 Z" />
+
+    <!-- Dark Plum Soft Organic Wave Layer -->
+    <path
+        android:fillColor="#53343C"
+        android:pathData="M60,0 L180,0 L180,80 C130,95 90,40 60,0 Z" />
+
+</vector>
